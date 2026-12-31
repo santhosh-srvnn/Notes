@@ -1,1 +1,34 @@
-[]
+[
+  {
+    "slug": "public-finance",
+    "title": "Public Finance",
+    "summary": "An entry point for studying public revenue and expenditure.",
+    "tags": [
+      "Public finance"
+    ],
+    "date": "2026-12-31",
+    "sha256": "944033b546e12dc4cab07a26965a1f2132a4ed7800cd30fa5db87e2cc3d3e820"
+  },
+  {
+    "slug": "externalities",
+    "title": "Externalities",
+    "summary": "An introduction to external effects and public policy.",
+    "tags": [
+      "Public finance",
+      "Market failure"
+    ],
+    "date": "2026-12-31",
+    "sha256": "3a60a7d8b3324e9d56729aa2de8ca68bc67f34ec5c170af8044f1e49bb36c0cc"
+  },
+  {
+    "slug": "free-rider-problem",
+    "title": "Free Rider Problem",
+    "summary": "Individual incentives and collectively provided goods.",
+    "tags": [
+      "Public finance",
+      "Market failure"
+    ],
+    "date": "2026-12-31",
+    "sha256": "edb5fe0cb2f46c78becc3433dfcfa8f19305e45c294572e597899fba54cca4ee"
+  }
+]
