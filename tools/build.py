@@ -64,49 +64,73 @@ def render(text, slugs):
             para.append(line)
     if fence is not None:raise ValueError("Unclosed code block")
     flush();return "\n".join(out)
+
 def layout(title, body, prefix="", script=""):
-    return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="Curated public knowledge notes."><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><title>{esc(title)}</title><link rel="stylesheet" href="{prefix}site.css">{script}</head>
-<body><header><div class="wrap"><a class="brand" href="{prefix}index.html">Santhosh · Notes</a><nav aria-label="Main navigation"><a href="{prefix}index.html">All notes</a></nav></div></header><main class="wrap">{body}</main><footer><div class="wrap">Santhosh Saravanan · Public notes</div></footer></body></html>'''
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><title>{esc(title)}</title><link rel="stylesheet" href="{prefix}site.css">{script}</head><body><header><div class="wrap mast"><a class="brand" href="{prefix}index.html">Santhosh Saravanan</a><nav><a href="{prefix}index.html">Subjects</a><a href="{prefix}all.html">Index &amp; search</a></nav></div></header><main class="wrap">{body}</main><footer><div class="wrap">Santhosh Saravanan · Public notes</div></footer></body></html>"""
+
 def build():
-    entries=json.loads((APP/"manifest.json").read_text(encoding="utf-8"))
-    if not isinstance(entries,list):raise ValueError("Manifest must be a list")
-    fields={"slug","title","summary","tags","date","sha256"};slugs={}
+    from collections import defaultdict
+    from html.parser import HTMLParser
+    entries=json.loads((APP/'manifest.json').read_text(encoding='utf-8'))
+    if not isinstance(entries,list): raise ValueError('Invalid manifest')
+    fields={'slug','title','summary','tags','date','sha256'}; slugs={}; by={}; bodies={}; topics=defaultdict(set); paths={}; outgoing={}; incoming=defaultdict(set)
     for e in entries:
-        if not isinstance(e,dict) or set(e)!=fields:raise ValueError("Unexpected manifest fields")
-        slug=e["slug"]
-        if not isinstance(slug,str) or not SLUG.fullmatch(slug) or slug in slugs:raise ValueError("Unsafe or duplicate slug")
-        if not all(isinstance(e[k],str) and e[k].strip() for k in ["title","summary","date","sha256"]):raise ValueError("Invalid metadata")
-        datetime.date.fromisoformat(e["date"])
-        if not isinstance(e["tags"],list) or not all(isinstance(t,str) and t.strip() for t in e["tags"]):raise ValueError("Invalid tags")
-        slugs[slug]=e["title"]
-    expected={"manifest.json"}|{slug+".md" for slug in slugs}
-    if {p.name for p in APP.iterdir()}!=expected:raise ValueError("Unexpected/unlisted approved files")
-    pages={};cards=[];alltags=set()
-    for e in sorted(entries,key=lambda x:(x["date"],x["title"]),reverse=True):
-        slug=e["slug"];source=APP/(slug+".md")
-        if source.is_symlink() or not source.is_file():raise ValueError("Not a regular note file")
-        raw=source.read_bytes()
-        if hashlib.sha256(raw).hexdigest()!=e["sha256"]:raise ValueError("Approved note digest mismatch; re-review before publishing.")
-        body=render(raw.decode("utf-8"),slugs)
-        tags='<ul class="tags">'+''.join("<li>"+esc(t)+"</li>" for t in e["tags"])+"</ul>"
-        alltags.update(e["tags"])
-        date=f'<time class="date" datetime="{esc(e["date"])}">{esc(e["date"])}</time>'
-        pages[slug+".html"]=layout(e["title"]+" · Notes",f'<article class="note"><a class="back" href="../index.html">← All notes</a><h1>{esc(e["title"])}</h1>{date}{tags}{body}</article>',"../")
-        cards.append(f'<li class="card" data-tags="{esc(json.dumps(e["tags"],ensure_ascii=False))}"><a class="title" href="notes/{slug}.html">{esc(e["title"])}</a><p>{esc(e["summary"])}</p>{tags}{date}</li>')
-    intro='<section class="intro"><div class="eyebrow">Knowledge garden</div><h1>Notes</h1><p>A public collection of curated notes, explorations and ideas.</p></section>'
-    if entries:
-        opts=''.join(f'<option value="{esc(t)}">{esc(t)}</option>' for t in sorted(alltags))
-        section=f'<div class="toolbar"><input type="search" id="search" aria-label="Search notes" placeholder="Search titles, summaries and tags"><select id="tag" aria-label="Filter by topic"><option value="">All topics</option>{opts}</select></div><p id="count" class="count" aria-live="polite">{len(entries)} notes</p><ul class="cards">'+''.join(cards)+'</ul><p id="no-match" class="empty" hidden>No matching notes.</p>'
-        script='<script src="search.js" defer></script>'
-    else:section='<div class="empty">No notes have been published yet.</div>';script=''
-    # Only after complete validation clear output; never copy input tree wholesale.
-    if OUT.exists():shutil.rmtree(OUT)
-    (OUT/"notes").mkdir(parents=True)
-    for name,page in pages.items():(OUT/"notes"/name).write_text(page,encoding="utf-8")
-    (OUT/"index.html").write_text(layout("Notes · Santhosh",intro+section,script=script),encoding="utf-8")
-    (OUT/".nojekyll").write_text("",encoding="utf-8")
-    (OUT/"404.html").write_text(layout("Note not found",'<h1>Note not found</h1><p>This note may have moved or been withdrawn.</p><p><a href="/Notes/">All notes</a></p>').replace('href="site.css"','href="/Notes/site.css"').replace('href="index.html"','href="/Notes/"'),encoding="utf-8")
-    for asset in ["site.css","search.js"]:shutil.copyfile(ROOT/"tools"/asset,OUT/asset)
-    print(f"Built {len(entries)} approved notes.")
-if __name__=="__main__":build()
+        if not isinstance(e,dict) or set(e)!=fields: raise ValueError('Unexpected manifest fields')
+        s=e['slug']
+        if not isinstance(s,str) or not SLUG.fullmatch(s) or s in slugs: raise ValueError('Unsafe or duplicate slug')
+        if not all(isinstance(e[k],str) and e[k].strip() for k in ['title','summary','date','sha256']): raise ValueError('Invalid metadata')
+        datetime.date.fromisoformat(e['date'])
+        if not isinstance(e['tags'],list) or not all(isinstance(t,str) and t.strip() for t in e['tags']): raise ValueError('Invalid tags')
+        slugs[s]=e['title']; by[s]=e
+        paths[s]=[t for t in e['tags'] if ' / ' in t] or ['Unclassified / General']
+        for t in paths[s]:
+            topics[t].add(s); topics[t.split(' / ')[0]].add(s)
+    if {p.name for p in APP.iterdir()} != {'manifest.json'}|{s+'.md' for s in slugs}: raise ValueError('Unexpected approved files')
+    class Links(HTMLParser):
+        def __init__(self): super().__init__(); self.targets=set()
+        def handle_starttag(self,tag,attrs):
+            if tag=='a':
+                m=re.fullmatch(r'\.\./notes/([a-z0-9-]+)\.html',dict(attrs).get('href',''))
+                if m and m[1] in slugs: self.targets.add(m[1])
+    for s,e in by.items():
+        p=APP/(s+'.md')
+        if p.is_symlink() or not p.is_file(): raise ValueError('Not a regular note file')
+        raw=p.read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=e['sha256']: raise ValueError('Digest mismatch: '+s)
+        bodies[s]=render(raw.decode('utf-8'),slugs)
+        parser=Links(); parser.feed(bodies[s]); outgoing[s]=parser.targets-{s}
+        for target in outgoing[s]: incoming[target].add(s)
+    def topicfile(t): return 'topics/'+hashlib.sha256(t.encode()).hexdigest()[:20]+'.html'
+    def topiclink(t,prefix=''): return f'<a href="{prefix}{topicfile(t)}">{esc(t.split(" / ")[-1])}</a>'
+    def ordered(ss): return sorted(ss,key=lambda s:(slugs[s].casefold(),s))
+    def listing(ss,prefix='',search=False):
+        return '<ul class="note-list">'+''.join(f'<li data-search="{esc(" ".join([slugs[s],by[s]["summary"],*by[s]["tags"],*paths[s]]))}"><a href="{prefix}notes/{s}.html">{esc(slugs[s])}</a></li>' for s in ordered(ss))+'</ul>'
+    pages={}; roots=sorted(t for t in topics if ' / ' not in t)
+    home='<section class="intro"><div class="eyebrow">Public knowledge notes</div><h1>Knowledge Garden</h1><p>A collection of notes, concepts and ideas.</p><p><a href="all.html">Browse and search all '+str(len(entries))+' notes</a></p></section><h2>Explore by subject</h2><div class="subjects">'
+    for root in roots:
+        children=sorted(t for t in topics if t.startswith(root+' / '))
+        home+=f'<section><h3>{topiclink(root)}</h3><ul>'+''.join(f'<li>{topiclink(t)} <small>{len(topics[t])}</small></li>' for t in children)+'</ul></section>'
+    pages['index.html']=layout('Knowledge Garden',home+'</div>')
+    pages['all.html']=layout('All notes','<h1>All notes</h1><input id="search" type="search" placeholder="Search titles, summaries and topics" aria-label="Search notes"><p id="count" aria-live="polite"></p>'+listing(slugs,search=True),script='<script src="search.js" defer></script>')
+    for t,ss in topics.items():
+        parent=t.split(' / ')[0]; crumb='<a href="../index.html">Subjects</a>'
+        if parent!=t: crumb+=' / '+topiclink(parent,'../')
+        children=sorted(x for x in topics if x.startswith(t+' / '))
+        pages[topicfile(t)]=layout(t,f'<p class="crumb">{crumb}</p><h1>{esc(t.split(" / ")[-1])}</h1>'+(' <ul>'+''.join('<li>'+topiclink(x,'../')+'</li>' for x in children)+'</ul>' if children else '')+listing(ss,'../'),'../')
+    for s,e in by.items():
+        primary=paths[s][0]; parent=primary.split(' / ')[0]
+        crumb='<a href="../index.html">Subjects</a> / '+topiclink(parent,'../')+' / '+topiclink(primary,'../')
+        related=sorted((x for x in slugs if x!=s and set(paths[x])&set(paths[s])),key=lambda x:(-len(set(paths[x])&set(paths[s])),slugs[x].casefold()))[:6]
+        extra=''
+        for title,ss in [('Linked from',incoming[s]),('Related notes',related)]:
+            if ss: extra+='<section class="connections"><h2>'+title+'</h2>'+listing(ss,'../')+'</section>'
+        pages['notes/'+s+'.html']=layout(e['title'],f'<article class="note"><p class="crumb">{crumb}</p><h1>{esc(e["title"])}</h1><p class="meta">'+ ' · '.join(topiclink(t,'../') for t in paths[s])+'</p>'+bodies[s]+extra+'</article>','../')
+    pages['404.html']=layout('Note not found','<h1>Note not found</h1><p><a href="/Notes/">Return to notes</a></p>','/Notes/')
+    if OUT.exists(): shutil.rmtree(OUT)
+    OUT.mkdir()
+    for name,page in pages.items():
+        p=OUT/name; p.parent.mkdir(parents=True,exist_ok=True); p.write_text(page,encoding='utf-8')
+    (OUT/'.nojekyll').touch()
+    for asset in ['site.css','search.js']: shutil.copyfile(ROOT/'tools'/asset,OUT/asset)
+    print(f'Built {len(entries)} approved notes and {len(topics)} subject indexes.')
+if __name__=='__main__': build()
