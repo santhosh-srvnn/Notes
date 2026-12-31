@@ -1,2 +1,11 @@
 # Notes
-Curated public knowledge notes; only explicitly approved content.
+A curated public knowledge garden. GitHub Pages publishes the generated `docs/` directory from `main`. The authoritative private vault is separate.
+
+## Publish an explicitly approved note
+1. Select a specific note from the private vault; review the exact intended public title, text, outgoing URLs, tags, attachments and internal links. Do not publish private filenames, metadata, transcripts, raw personal logs, drafts, credentials, employer material or unapproved excerpts. Remove private links and embeds: review any quoted third-party material. The public repository's history is public, even after a file is removed.
+2. Obtain explicit approval for the **exact reviewed text**, not a folder or all notes by default. Record the public slug, title, summary, tags and date only. Create an approved copy in `approved/<slug>.md`, with no private frontmatter. Add a matching entry to `approved/manifest.json` using SHA-256 of the exact UTF-8 file. The hash detects unintended edits; it is not authentication or approval on its own. Review revised text again before updating its digest.
+3. Run `python3 tools/build.py`. The build rejects unlisted files, unsafe slug names, stale digests, unexpected keys and unsafe URLs, and regenerates only the public site. It does not access a private repository, use credentials or publish automatically from the vault. Markdown subset: headings, paragraphs, emphasis, bullet/numbered lists, quotes, fenced code, links and simple tables; inline HTML is escaped. Images and unresolved wiki links deliberately require review.
+4. Inspect the generated pages, search index and links. Commit the approved copy, manifest, and generated `docs/` together. A push to the Pages source triggers deployment; confirm the live page and index. Do not commit unpublished content, source vault path or internal approval conversation. No cross-repository token or scheduled transfer is needed.
+5. Corrections: review changes, rebuild and push. Unpublishing removes the page from the live site, not public clone/history copies. Treat publication as irreversible disclosure.
+
+Python 3 standard library only; no build dependencies or third-party JavaScript, analytics, or remote fonts. The private Git sync and Personal Library dashboard remain independent.
