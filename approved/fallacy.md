@@ -1,5 +1,5 @@
-# Fallacy
+A fallacy is a recurring type of defective reasoning. Identifying one requires examining the argument and its context, rather than simply assigning a label.
 
-Fallacy is the use of invalid or otherwise faulty reasoning or "wrong moves" in the construction of an argument which may appear stronger than it really is if the fallacy is not spotted.
+A [[logical-fallacy|formal fallacy]] involves invalid logical structure. An [[informal-fallacy|informal fallacy]] often involves relevance, ambiguity, unsupported assumptions or misuse of evidence.
 
-Fallacies are commonly divided into "formal" and "informal." A [[logical-fallacy|Formal Fallacy]] is a flaw in the structure of a deductive argument which renders the argument invalid, while an [[informal-fallacy|Informal Fallacy]] originates in an error in reasoning other than an improper logical form.
+A flawed argument does not necessarily make its conclusion false. It shows that the argument fails to establish the conclusion as presented.

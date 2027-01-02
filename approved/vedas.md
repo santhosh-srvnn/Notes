@@ -1,15 +1,7 @@
-# Vedas
+The Vedas comprise foundational Sanskrit texts of Hindu traditions. The four collections are called the Ṛgveda, Sāmaveda, Yajurveda and Atharvaveda.
 
-All languages have பழங்குடி பாடல்கள் - tribal songs. 
-Vedas are collection of tribal songs ~5,000 years before 
- these talk about *cosmic vision* & *praying together* (படையல்)
- expressed their visions in poems 
+They contain varied materials, including hymns, formulas, ritual interpretation and philosophical reflection. Different textual traditions and layers developed over time.
 
-Foundational Concepts and Foundational questions were finalised during this phase itself 
+The [[upanishad|Upaniṣads]] form part of the Vedic textual tradition and are especially significant for later philosophical reflection. The [[6-schools-of-indian-philosophy|six classical schools]] relate to Vedic authority in different ways.
 
-Vedas have two parts 
-[[aranyaka|Aranyaka]]
-	ideas philosophy upanishads
-[[brahmanas|Brahmanas]]
-	Rituals Recitations முறைமைகள்
-[[upavedas|Upavedas]] arts linked to vedas - outside vedas
+Further reading: [Stanford Encyclopedia of Philosophy, The Literal-Nonliteral Distinction in Classical Indian Philosophy](https://plato.stanford.edu/entries/literal-nonliteral-india/).

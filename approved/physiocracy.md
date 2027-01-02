@@ -1,9 +1,7 @@
-# Physiocracy
+Physiocrats regarded agricultural production as the origin of the net surplus that sustained other parts of the economy. They criticized restrictions on economic activity and emphasized what they understood as a natural economic order.
 
-François Quesnay
+François Quesnay represented the movement of production and income through the [[tableau-economique|Tableau économique]].
 
-[[tableau-economique|Tableau économique]]
+Modern economics does not accept the claim that agriculture alone creates surplus. The school remains important in the history of attempts to understand the economy as an interconnected system.
 
-Only agriculture to be taxed - only agriculture gives surplus 
-
- wealth of nations derived solely from the value of "land agriculture" or "land development" and that agricultural products should be highly priced
+Further reading: [Physiocracy, Encyclopedia.com](https://www.encyclopedia.com/social-sciences/applied-and-social-sciences-magazines/physiocracy).

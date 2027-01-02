@@ -1,15 +1,9 @@
-# Impossibility Theorem - Kenneth Arrow
+Arrow's theorem concerns the aggregation of individual preference rankings into a collective ranking when there are at least three alternatives.
 
-This theory states that there is no possible way for an election to happen that meets the specific criteria of rationality and reasonable democratic values at the same time. Some of the democratic values, which are the dimensions evaluating the electoral process, expected to be met include the following:
+The standard formulation requires an unrestricted domain of individual rankings, a complete and transitive social ranking, unanimity (Pareto), independence of irrelevant alternatives, and non-dictatorship. No aggregation rule satisfies all these requirements simultaneously.
 
-- Absence of dictatorship
-- Pareto efficiency
-- Universality of alternatives
-- Independence from irrelevant alternatives
-- Impossibility to express false preferences
+The result does not say that voting is pointless. It shows that institutional design involves choices about which conditions to relax or what information an aggregation rule may use.
 
-It is worth noting that this theory assumes that the individual economic agents who are involved are rational.
+Related: [[kenneth-arrow|Kenneth Arrow]].
 
-The theory of social choice leads to the fundamental question: "Under what conditions do the aggregate preferences of a group of individuals become rational while satisfying certain axiological conditions?" This question attempts to find out whether it is possible to develop a social choice function that sums up all individual preferences to come up with a social order that is rational and democratic. In summary, Arrow's theorem concludes that there exists no rule of aggregation or preference that possesses normative properties which are desirable unless a dictator forces these preferences.
-
-[[kenneth-arrow|Kenneth Arrow]]
+Further reading: [Stanford Encyclopedia of Philosophy, Arrow’s Theorem](https://plato.stanford.edu/entries/arrows-theorem/).

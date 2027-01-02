@@ -1,7 +1,7 @@
-# Ethos (Rhetoric)
+Ethos is persuasion grounded in the audience's perception of a speaker's character, competence and reliability.
 
-Ethos appeals to the writer's character. Ethos is used to convey the writer's credibility and authority. When evaluating a piece of writing, the reader must know if the writer is qualified to comment on this issue. The writer can communicate their authority by using credible sources; choosing appropriate language; demonstrating that they have fairly examined the issue (by considering the counterargument); introducing their own professional, academic or authorial credentials; introducing their own personal experience with the issue; and using correct grammar and syntax.
+A writer can build ethos by explaining relevant expertise, acknowledging uncertainty, treating opposing arguments fairly and making evidence available.
 
-Ethos can also be thought of as the role of the writer in the argument, and how credible his/her argument is.
+Credibility supports persuasion but does not establish a claim independently of its evidence.
 
-See also: [[fallacies-of-ethos|Fallacies of Ethos]]
+Related: [[logos|Logos]], [[pathos|Pathos]], [[fallacies-of-ethos|Fallacies of ethos]], [[the-rhetorical-triangle-ethos-pathos-and-logos|The rhetorical triangle]].

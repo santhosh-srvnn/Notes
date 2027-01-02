@@ -1,5 +1,7 @@
-# Leontief Paradox
+The Heckscher–Ohlin model predicts, under its assumptions, that countries export goods intensive in their relatively abundant factors. The United States was regarded as capital-abundant.
 
-Leontief's paradox in economics is that a country with a higher capital per worker has a lower capital/labor ratio in exports than in imports.
+Wassily Leontief used input-output analysis and found that the capital-to-labor ratio of US exports was lower than that of the domestic production estimated to replace imports. This unexpected result became known as the Leontief paradox.
 
-The Heckscher-Ohlin theorem gave a generalisation that the capital-abundant counties tend to export capital-intensive goods while labourabundant countries tend to export the labourintensive goods. W.W. Leontief put this generalisation to empirical test in 1953 and found the results that were contrary – to the generalisation provided by the H-O theory.
+The result motivated attention to differences in technology, labor skills, trade barriers and the measurement of factor inputs.
+
+Further reading: [Edward N. Wolff, What has happened to the Leontief Paradox?](https://doi.org/10.1017/CBO9780511493522.012).

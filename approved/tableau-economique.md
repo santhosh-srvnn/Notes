@@ -1,3 +1,5 @@
-# Tableau Économique
+François Quesnay's Tableau économique represented how production, income and expenditure circulate between groups in an economy.
 
-The tableau économique is credited as the "first precise formulation" of interdependent systems in economics and the origin of the theory of the multiplier in economics. An analogous table is used in the theory of money creation under fractional-reserve banking by relending of deposits, leading to the money multiplier.
+Its underlying [[physiocracy|physiocratic]] framework treated agriculture as the source of the net surplus. Although that assumption is not accepted in modern economics, the attempt to represent transactions as a connected system is historically significant.
+
+Further reading: [François Quesnay, Econlib](https://www.econlib.org/library/Enc/bios/Quesnay.html).

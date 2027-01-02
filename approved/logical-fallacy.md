@@ -1,5 +1,7 @@
-# Logical Fallacy
+A formal logical fallacy occurs when an argument's structure does not guarantee its conclusion even if the premises are true.
 
-Most formal fallacies are errors of logic: the conclusion doesn't really "follow from" (is not supported by) the premises. Either the premises are untrue or the argument is invalid.
+Example: If it rains, the street becomes wet. The street is wet. Therefore it rained. The conclusion does not follow necessarily, because another cause could have wet the street.
 
-A Formal Fallacy is a flaw in the structure of a deductive argument which renders the argument invalid
+Logical fallacy is often used more broadly for defective arguments, including [[informal-fallacy|informal fallacies]]. The distinction helps locate whether the problem lies in structure or in content and context.
+
+Related: [[fallacy|Fallacy]].

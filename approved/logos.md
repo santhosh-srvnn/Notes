@@ -1,11 +1,7 @@
-# Logos
+Logos is the appeal to an audience through reasons and evidence. A persuasive argument connects its premises to its conclusion and clarifies the assumptions on which the inference depends.
 
-Logos, or the appeal to logic, means to appeal to the audiences' sense of reason or logic. Logos can also be thought of as the text of the argument. 
+Example: A policy proposal may explain its expected benefits, compare alternatives and examine data supporting its mechanism.
 
-To use logos, the author makes clear, logical connections between ideas, and includes the use of facts and statistics. Using historical and literal analogies to make a logical argument is another strategy. There are also more traditional forms of logical reasoning such as syllogisms and enthymemes 
+Numerical evidence is not inherently persuasive if it is irrelevant or misleading.
 
-There should be no holes in the argument, also known as logical fallacies, which are unclear or wrong assumptions or connections between ideas.
-
-Aristotle had a tip here: He found that the most effective use of _logos_ is to encourage your audience to reach the conclusion to your argument on their own, just moments before your big reveal. 
-
-See also: [[fallacies-of-logos|Fallacies of Logos]]
+Related: [[ethos-rhetoric|Ethos]], [[pathos|Pathos]], [[fallacies-of-logos|Fallacies of logos]].

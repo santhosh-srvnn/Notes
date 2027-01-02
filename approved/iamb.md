@@ -1,5 +1,5 @@
-# Iamb
+In English accentual-syllabic poetry, an iamb is a two-syllable metrical foot consisting typically of an unstressed syllable followed by a stressed syllable.
 
-Iamb: An unstressed syllable followed by a stressed syllable
+The phrase “a ROAD” illustrates the stress pattern. Actual verse may vary the pattern for expressive or rhythmic effects.
 
-iamb, metrical foot consisting of one short syllable (as in classical verse) or one unstressed syllable (as in English verse) followed by one long or stressed syllable, as in the word ˘be|cause´
+Related: [[pentameter|Pentameter]].

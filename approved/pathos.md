@@ -1,6 +1,5 @@
-# Pathos
+Pathos refers to appeals that engage an audience's feelings, values and concerns. A narrative or concrete example can help communicate why an issue matters.
 
-Pathos appeals to the emotions and the sympathetic imagination, as well as to beliefs and values. Pathos can also be thought of as the role of the audience in the argument.
-Pathos, or the appeal to emotion, means to persuade an audience by purposely evoking certain emotions to make them feel the way the author wants them to feel. Authors make deliberate word choices, use meaningful language, and use examples and stories that evoke emotion. Authors can desire a range of emotional responses, including sympathy, anger, frustration, or even amusement.
+Emotional engagement is not inherently fallacious. The question is whether it illuminates the issue or substitutes for evidence and reasoning.
 
-See also: [[fallacies-of-pathos|Fallacies of Pathos]]
+Related: [[ethos-rhetoric|Ethos]], [[logos|Logos]], [[fallacies-of-pathos|Fallacies of pathos]].

@@ -1,9 +1,10 @@
-# Informal Fallacy
+Informal fallacies cannot generally be diagnosed from symbolic logical form alone. The problem may concern relevance, ambiguity, weak evidence or an unsupported assumption.
 
-Informal fallacies take many forms and are widespread in everyday discourse. Very often they involve bringing irrelevant information into an argument or they are based on assumptions that, when examined, prove to be incorrect. Informal fallacies are more dependent on misuse of language and of evidence
+Examples:
+- Attacking a person instead of addressing the substance of an argument.
+- Treating two observed events as proof that one caused the other.
+- Presenting a complex problem as though it permits only two choices.
 
-One way to go about evaluating an argument for fallacies is to return to the concept of the three fundamental appeals: [[ethos-rhetoric|Ethos]], [[logos|Logos]], and [[pathos|Pathos]].
+Context matters. An appeal to expertise is not automatically defective, and some apparently personal information may be relevant to evaluating testimony.
 
-- [[fallacies-of-ethos|Fallacies of Ethos]]
-- [[fallacies-of-logos|Fallacies of Logos]]
-- [[fallacies-of-pathos|Fallacies of Pathos]]
+Related: [[fallacy|Fallacy]], [[logical-fallacy|Logical fallacy]].

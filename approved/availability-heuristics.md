@@ -1,5 +1,9 @@
-# Availability Heuristics
+The availability heuristic is a mental shortcut: people may judge a phenomenon to be common or likely when examples are easily retrieved from memory.
 
-The availability heuristic is a cognitive bias in which you make a decision based on an example, information, or recent experience that is that readily available to you, even though it may not be the best example to inform your decision
+Vivid experiences and repeated news coverage can make some events easier to recall than others. Recall accessibility is not the same as actual frequency.
 
-Availability is a heuristic whereby people make judgments about the likelihood of an event based on how easily an example, instance, or case comes to mind.
+A useful corrective is to compare intuitive estimates with relevant base-rate data.
+
+Related: [[bias|Cognitive bias]].
+
+Further reading: [OpenStax, Overcoming Cognitive Biases and Engaging in Critical Reflection](https://openstax.org/books/introduction-philosophy/pages/2-2-overcoming-cognitive-biases-and-engaging-in-critical-reflection).

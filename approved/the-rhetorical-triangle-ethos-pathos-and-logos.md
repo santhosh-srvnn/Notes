@@ -1,11 +1,9 @@
-# The Rhetorical Triangle - Ethos, Pathos and Logos
+The rhetorical triangle is a useful framework for analyzing persuasion.
 
-Aristotle - _On Rhetoric_ - Book
+- [[ethos-rhetoric|Ethos]]: the credibility of the speaker or writer.
+- [[pathos|Pathos]]: the audience's emotions and concerns.
+- [[logos|Logos]]: reasoning and evidence.
 
-Defines rhetoric as "an ability, in each particular case, to see the available means of persuasion"
+An effective argument may combine all three. For example, a researcher can explain their methods, describe why the issue affects people and present evidence for a conclusion.
 
-_[[logos|Logos]]_ appeals to reason. 
-
-_[[ethos-rhetoric|Ethos (Rhetoric)]]_ is used to convey the writer's credibility and authority.
-
-_[[pathos|Pathos]]_ appeals to the emotion
+Each dimension can also be misused. Persuasiveness and truth are distinct.

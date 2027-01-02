@@ -1,13 +1,9 @@
-# Market Failure
+Market failure describes circumstances in which an unregulated market does not achieve an efficient allocation under the relevant welfare benchmark.
 
-Where the free market fails to deliver efficient economic outcomes, this is termed **Market Failure**. Market failures come in four kinds:
-- [[externalities|Externalities]],
-- [[asymmetric-information|Asymmetric Information]],
-- [[market-power|Market Power]] and
-- [[public-goods|Public goods]]
+Common mechanisms include:
+- [[externalities|Externalities]]: private decisions affect others without full compensation.
+- [[public-goods|Public goods]]: collective benefits may be difficult to finance through individual purchases.
+- [[market-power|Market power]]: firms may restrict output or raise prices above competitive levels.
+- [[asymmetric-information|Asymmetric information]]: unequal information may impair exchange.
 
-The essence of market failure is the channels of influence between two persons which are not governed by negotiations and choice: 
-- **Market power**: One party in the negotiation has little power and experiences a loss of choice.
-- **Asymmetric Information**: The process of negotiation works poorly as there is a lack of information.
-- **Externalities**: There are channels of influence between two parties that are not negotiated.
-- **Public goods**: The individual is not given the opportunity to negotiate and choose.
+A market failure is a reason to examine institutional or policy alternatives, not proof that every intervention improves welfare. Policy costs, information constraints and implementation matter too.
